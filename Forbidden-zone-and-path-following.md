@@ -67,4 +67,8 @@ A map            |  A map with global cost map
 :-------------------------:|:-------------------------:
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.47.56.png?raw=true)  |  ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.48.05.png?raw=true)
  
+After we add a line into the map and set it as an obstacle, the cost map will look like in the figure below.
 
+Draw a line on the map           | The updated global cost map with an obstacle
+:-------------------------:|:-------------------------:
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.49.17.png?raw=true)  |  ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.49.28.png?raw=true)
