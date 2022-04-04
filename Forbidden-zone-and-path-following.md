@@ -72,3 +72,8 @@ After we add a line into the map and set it as an obstacle, the cost map will lo
 Draw a line on the map           | The updated global cost map with an obstacle
 :-------------------------:|:-------------------------:
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.49.17.png?raw=true)  |  ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.49.28.png?raw=true)
+
+The obstacle can be tested by navigating around the obstacle. It can be seen from the figure below that the robot is navigated around the obstacle.
+
+
+![] (https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.51.04.png?raw=true)
