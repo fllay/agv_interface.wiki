@@ -77,3 +77,8 @@ The obstacle can be tested by navigating around the obstacle. It can be seen fro
 
 
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.51.04.png?raw=true)
+
+It can be clearly seen from the following figure that the robot move around the obstacle. 
+
+
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.57.02.png?raw=true)
