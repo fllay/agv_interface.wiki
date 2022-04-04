@@ -62,6 +62,7 @@ It can be more than an obstacle in the list. In this example, there are two obje
 
 
 
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.47.56.png?raw=true)
 
 
 
