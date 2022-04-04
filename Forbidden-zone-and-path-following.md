@@ -60,9 +60,10 @@ rostopic pub /virtual_costamp_layer/obsctacles custom_msgs/Obstacles 'list: [for
 
 It can be more than an obstacle in the list. In this example, there are two objects. A circle, `form: [{x: -1.0, y: 0, z: 0.5}]` and a line `form: [{x: -0.5, y: -1, z: 0.0}, {x: -0.5, y: 1.0, z: 0.0}]]` .
 
+The following figures show global cost map 
 
 
-Solarized dark             |  Solarized Ocean
+A map            |  A map with global cost map
 :-------------------------:|:-------------------------:
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.47.56.png?raw=true)  |  ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.48.05.png?raw=true)
  
