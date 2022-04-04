@@ -1,1 +1,67 @@
-Welcome to the agv_interface wiki!
+For zoning we will use [https://github.com/GMahmoud/virtual_costmap_layer](https://github.com/GMahmoud/virtual_costmap_layer) and it also needs [https://github.com/GMahmoud/custom_msgs_demo](https://github.com/GMahmoud/custom_msgs_demo). It will listen to two topics specified in `/home/pi/linorobot_ws/src/linorobot/param/navigation/costmap_common_params.yaml`
+
+```
+obstacle_range: 2.5
+raytrace_range: 3.0
+footprint: [[-0.10, -0.10], [-0.10, 0.10], [0.10, 0.10], [0.10, -0.10]]
+inflation_radius: 0.55
+transform_tolerance: 0.5
+
+observation_sources: scan
+scan:
+  data_type: LaserScan
+  topic: scan
+  marking: true
+  clearing: true
+
+map_type: costmap
+
+obstacles:
+   observation_sources: scan
+   scan: {data_type: LaserScan, topic: /scan, marking: true, clearing: true, expected_update_rate: 0}
+
+virtual_layer:
+  enabled:              true
+  zone_topics:          [/virtual_costamp_layer/zone]
+  obstacle_topics:      [/virtual_costamp_layer/obsctacles]
+  one_zone:             true
+  forms:
+     - [-0.0, -3.16]
+     - [[0.0, -3.16]]
+     - [[0, -3.2],[0.5, -3.2]]
+```
+
+There are two topics to set zone and obstacle objects i.e. `/virtual_costamp_layer/zone` and `/virtual_costamp_layer/obsctacles` respectively. 
+
+To include the `virtual_costamp_layer` to the global cost map, we need to edit `global_costmap_params.yaml` in the following.
+
+```
+global_costmap:
+  global_frame: map
+  robot_base_frame: base_footprint
+  update_frequency: 5.0 #before: 1.0
+  publish_frequency: 5.0 #before 0.5
+  static_map: true
+  transform_tolerance: 0.5
+  cost_scaling_factor: 10.0
+  inflation_radius: 0.55
+  plugins:
+    - { name: obstacles, type: "costmap_2d::VoxelLayer"}
+    - { name: static_layer, type: "costmap_2d::StaticLayer" }
+    - { name: virtual_layer, type: "virtual_costmap_layer::VirtualLayer" }
+    - { name: inflation_layer, type: "costmap_2d::InflationLayer" }
+```
+
+We need to add `plugins` in this order otherwise it will not work. The `inflation_layer` have to be the last line so that our custom layer will be inflated. The obstacles can be tested by publishing to either `/virtual_costamp_layer/zone` or `/virtual_costamp_layer/obsctacles`
+
+```
+rostopic pub /virtual_costamp_layer/obsctacles custom_msgs/Obstacles 'list: [form: [{x: -1.0, y: 0, z: 0.5}], form: [{x: -0.5, y: -1, z: 0.0}, {x: -0.5, y: 1.0, z: 0.0}]]'
+```
+
+It can be more than an obstacle in the list. In this example, there are two objects. A circle, `form: [{x: -1.0, y: 0, z: 0.5}]` and a line `form: [{x: -0.5, y: -1, z: 0.0}, {x: -0.5, y: 1.0, z: 0.0}]]` .
+
+
+
+
+
+
