@@ -76,4 +76,4 @@ Draw a line on the map           | The updated global cost map with an obstacle
 The obstacle can be tested by navigating around the obstacle. It can be seen from the figure below that the robot is navigated around the obstacle.
 
 
-![] (https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.51.04.png?raw=true)
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.51.04.png?raw=true)
