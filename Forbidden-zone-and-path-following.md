@@ -1,4 +1,15 @@
-For zoning we will use [https://github.com/GMahmoud/virtual_costmap_layer](https://github.com/GMahmoud/virtual_costmap_layer) and it also needs [https://github.com/GMahmoud/custom_msgs_demo](https://github.com/GMahmoud/custom_msgs_demo). It will listen to two topics specified in `/home/pi/linorobot_ws/src/linorobot/param/navigation/costmap_common_params.yaml`
+For zoning we will use [https://github.com/GMahmoud/virtual_costmap_layer](https://github.com/GMahmoud/virtual_costmap_layer) and it also needs [https://github.com/GMahmoud/custom_msgs_demo](https://github.com/GMahmoud/custom_msgs_demo). Note that we need to delete these two lines from `CMakeList.txt`.
+
+```
+# ##############################################################################
+# Setup version
+file(STRINGS ${CMAKE_SOURCE_DIR}/VERSION version)
+message(STATUS "Read version from file: ${version}")
+```
+
+Otherwise, we will get compile error.
+
+`virtual_costmap_layer` is a custom cost map layer as specified in [http://wiki.ros.org/costmap_2d/Tutorials](http://wiki.ros.org/costmap_2d/Tutorials). However, `virtual_costmap_layer` will be listening to two topics specified in `/home/pi/linorobot_ws/src/linorobot/param/navigation/costmap_common_params.yaml` to dynamically change obstacles and zone. 
 
 ```
 obstacle_range: 2.5
