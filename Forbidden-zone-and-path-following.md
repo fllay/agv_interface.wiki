@@ -101,7 +101,7 @@ We will use `move_base_flex` instead of `move_base` since it is more flexible. I
 
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-05%20at%2014.58.01.png?raw=true)
 
-We create a row node to execute the `exe_path` action.
+We create a ros node in `path_nav.py` to execute the `exe_path` action.
 
 ```
 #!/usr/bin/env python
@@ -222,3 +222,5 @@ and it is included in `/home/pi/linorobot_ws/src/linorobot/launch/navigate.launc
 </launch>
 ```
 `path_nav` node subscribes `path_to_follow` topic of type `geometry_msgs/PoseArray`. This array of poses is a path to follow. 
+
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-05%20at%2015.19.50.png?raw=true)
