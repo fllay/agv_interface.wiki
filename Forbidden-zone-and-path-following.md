@@ -96,3 +96,7 @@ It can be clearly seen from the following figure that the robot move around the 
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-04%20at%2022.57.02.png?raw=true)
 
 # Path following
+
+We will use `move_base_flex` instead of `move_base` since it is more flexible. In `move_base_flex`, there is an action called `exe_path` to follow a custom path as shown in figure below.
+
+![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-05%20at%2014.58.01.png?raw=true)
