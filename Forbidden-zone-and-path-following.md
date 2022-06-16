@@ -103,7 +103,7 @@ We will use `move_base_flex` instead of `move_base` since it is more flexible. I
 
 We create a ros node in `path_nav.py` to execute the `exe_path` action.
 
-```
+```python
 #!/usr/bin/env python
 import rospy
 
