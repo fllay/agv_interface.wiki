@@ -98,4 +98,41 @@ orientation_mode: 3
 use_quadratic: false 
 ```
 
-The local and global planners can be specified in `planners:` and `controllers:` respectively. In this example, `GlobalPlanner` is used for global planner while `TebLocalPlannerROS` is used for local. planner. Parameters for `GlobalPlanner` and `TebLocalPlannerROS` are in `base_local_planner_default_params.yaml` and `teb_local_planner_params.yaml` respectively.
+The local and global planners can be specified in `planners:` and `controllers:` respectively. In this example, `GlobalPlanner` is used for global planner while `TebLocalPlannerROS` is used for local planner. There are two local planners are used i.e. `DWAPlannerROS` and `TebLocalPlannerROS`. Parameters for `DWAPlannerROS` and `TebLocalPlannerROS` are in `base_local_planner_default_params.yaml` and `teb_local_planner_params.yaml` respectively.
+
+There are some important parameters to set for local planner, for example `DWAPlannerROS `
+
+```
+DWAPlannerROS:
+  max_trans_vel: 0.10
+  min_trans_vel: -0.05
+  max_vel_x: 0.10
+  min_vel_x: -0.05
+  max_vel_y: 0.0
+  min_vel_y: 0.0
+  max_rot_vel: 0.50
+  min_rot_vel: -0.50
+  acc_lim_x: 1.25
+  acc_lim_y: 0.0
+  acc_lim_theta: 1   #before 3
+  acc_lim_trans: 1.25
+  latch_xy_goal_tolerance: true
+```
+
+The maximum velocity can be set by `max_trans_vel` and `max_vel_x`. However, for `DWAPlannerROS`, these two parameters are not sufficient to control maximum velocity due to  `DWAPlannerROS` maximum velocity calculation. Additional parameters are needed to set in `~/amr_ws/src/linorobot/param/navigation/local_costmap_params.yaml` i.e. `width: 4` and `height: 4` are needed to increase as well. ([https://answers.ros.org/question/12066/move_basebase_local_planner-maximum-velocity/](https://answers.ros.org/question/12066/move_basebase_local_planner-maximum-velocity/))
+
+```
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_footprint
+  update_frequency: 10.0 #before 5.0   1
+  publish_frequency: 10.0 #before 2.0   2.0
+  static_map: false
+  rolling_window: true
+  width: 4
+  height: 4
+  resolution: 0.05 #increase to for higher res 0.025
+  transform_tolerance: 0.1
+  cost_scaling_factor: 5
+  inflation_radius: 0.55
+```
