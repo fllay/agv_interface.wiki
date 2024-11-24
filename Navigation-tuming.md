@@ -72,3 +72,33 @@ local_costmap:
 ```
 
 Change ```  width: 2.5  ``` and ```height: 2.5 ``` to adjust speed. The reference is in the link [here](https://answers.ros.org/question/12066/move_basebase_local_planner-maximum-velocity/)
+
+### &#x1F534;  Change robot maximum speed using dynamically reconfigure
+
+When using move base flex with DWA local planner. The following python code can be used to tune the maximum speed on the fly 
+
+```
+#!/usr/bin/env python
+import rospy
+from dynamic_reconfigure.client import Client
+
+def reconfigure_callback(config):
+    rospy.loginfo(f"Reconfigure result: {config}")
+
+if __name__ == "__main__":
+    rospy.init_node("dynamic_reconfigure_dwa", anonymous=True)
+
+    # Connect to DWAPlannerROS
+    client = Client("/move_base_flex/DWAPlannerROS", timeout=30)
+
+    # Set new parameters
+    params = {
+        "max_vel_trans": 0.15,
+        "min_vel_x": 0.1,
+        "max_vel_theta": 0.5
+    }
+    config = client.update_configuration(params)
+    rospy.loginfo(f"Updated config: {config}")
+
+    rospy.spin()
+```
