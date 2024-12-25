@@ -224,3 +224,63 @@ and it is included in `/home/pi/linorobot_ws/src/linorobot/launch/navigate.launc
 `path_nav` node subscribes `path_to_follow` topic of type `geometry_msgs/PoseArray`. This array of poses is a path to follow. 
 
 ![](https://github.com/fllay/figures/blob/main/agvinterface/Screen%20Shot%202565-04-05%20at%2015.19.50.png?raw=true)
+
+
+## Virtual fences in `json` field
+
+```
+ "fobidenzone": [
+        {
+            "list": [
+                [
+                    {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                ],
+                [
+                    {
+                        "x": 0.24732303368407466,
+                        "y": -0.3705719307468539,
+                        "z": 0.0
+                    },
+                    {
+                        "x": 0.24732303368407466,
+                        "y": 0.4784905819051632,
+                        "z": 0.0
+                    }
+                ],
+                [
+                    {
+                        "x": 0.8466980426154581,
+                        "y": -0.51357193287772,
+                        "z": 0.0
+                    },
+                    {
+                        "x": 0.8638230428706406,
+                        "y": 0.8359905872323283,
+                        "z": 0.0
+                    }
+                ],
+                [
+                    {
+                        "x": 0.8980730433810054,
+                        "y": 0.7913030865664327,
+                        "z": 0.0
+                    },
+                    {
+                        "x": 1.7885730566504894,
+                        "y": 0.7198030855009997,
+                        "z": 0.0
+                    }
+                ]
+            ]
+        }
+    ]
+```
